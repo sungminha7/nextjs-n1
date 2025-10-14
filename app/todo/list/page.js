@@ -7,7 +7,7 @@ export default async function TodoListPage({ searchParams }) {
   const queryQbj = new URLSearchParams(query);
   queryQbj.set("page", page);
 
-  const res = await fetch("http://localhost:8080/api/todos/list?page=1");
+  const res = await fetch(`http://localhost:8080/api/todos/list?page=${page}`);
   const result = await res.json();
 
   console.log(result);
