@@ -1,5 +1,14 @@
 import TodoReadCP from "@/components/todo/todoReadCP";
 
+export const metadata = {
+  title: "Todo Read Page",
+  description: "This is a Todo Read Page",
+  openGraph: {
+    title: "Todo Read",
+    description: "This is a Todo Read Page",
+  },
+};
+
 export default async function TodoReadPage({ params, searchParams }) {
   const paramObj = await params;
   const query = await searchParams;
