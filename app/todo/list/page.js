@@ -1,5 +1,14 @@
 import TodoListCP from "@/components/todo/todoListCP";
 
+export const metadata = {
+  title: "Todo List Page",
+  description: "This is a Todo List Page",
+  openGraph: {
+    title: "Todo List",
+    description: "This is a Todo List Page",
+  },
+};
+
 export default async function TodoListPage({ searchParams }) {
   const query = await searchParams;
   const page = query?.page || "1";
