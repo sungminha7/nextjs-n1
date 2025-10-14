@@ -1,0 +1,144 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+**/node_modules/**
+
+# next.js
+**/.next/**
+**/out/**
+
+**/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+**/coverage
+
+# production
+**/build
+
+# misc
+**/.DS_Store
+**/*.pem
+
+# debug
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+**/.env*
+
+# vercel
+**/.vercel
+
+# typescript
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# ----------------------------------------
+# Spring Boot 용
+# ----------------------------------------
+
+# ----------------------------------------
+# OS 별 임시 파일
+# ----------------------------------------
+**/.DS_Store
+**/Thumbs.db
+
+# ----------------------------------------
+# IDE 설정 파일
+# ----------------------------------------
+# IntelliJ IDEA
+**/.idea/
+**/*.iml
+**/out/
+
+# Eclipse
+**/.project
+**/.classpath
+**/.settings/
+
+# VS Code
+**/.vscode/
+
+# ----------------------------------------
+# 빌드 결과물
+# ----------------------------------------
+**/target/
+**/build/
+**/out/
+**/bin/
+
+# ----------------------------------------
+# 의존성 캐시
+# ----------------------------------------
+**/.gradle/
+**/mvnw*
+**/!mvnw.cmd
+**/!mvnw
+**/.mvn/wrapper/maven-wrapper.jar
+
+# ----------------------------------------
+# 로그 및 임시 파일
+# ----------------------------------------
+**/**/logs/**
+**/*.log
+**/*.tmp
+**/*.bak
+**/*.swp
+
+# ----------------------------------------
+# 환경 설정 파일 (보안 관련)
+# ----------------------------------------
+**/*.env
+**/application-*.yml
+**/application-*.yaml
+**/application-*.properties
+**/!application-example.yml  # 예시 파일은 추적 가능
+
+# ----------------------------------------
+# OS별 임시 파일
+# ----------------------------------------
+**/ehthumbs.db
+**/Icon?
+**/desktop.ini
+
+# ----------------------------------------
+# 테스트 및 리포트 결과
+# ----------------------------------------
+**/*.class
+**/*.war
+**/*.jar
+**/*.ear
+**/*.zip
+**/*.tar.gz
+**/*.rar
+
+# ----------------------------------------
+# 데이터베이스, 캐시, 백업
+# ----------------------------------------
+**/*.db
+**/*.sqlite
+**/*.h2.db
+**/*.mv.db
+
+# ----------------------------------------
+# Docker / CI 관련
+# ----------------------------------------
+**//docker-compose.override.yml
+**//.env
+**/.env.local
+**/.env.test
+**/.env.production
+
+# ----------------------------------------
+# 기타 무시할 수 있는 개발용 폴더
+# ----------------------------------------
+**/.idea_modules/
+**/.rebel.xml
