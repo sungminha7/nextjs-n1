@@ -1,8 +1,10 @@
 "use client";
 
 import { putTodo } from "@/actions/todoActions";
+
 import { useRouter } from "next/navigation";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import TodoDeleteModalCP from "./todoDeleteModalCP";
 
 export default function TodoEditCP({ todo, queryObj }) {
   const [putState, putAction, putPending] = useActionState(putTodo, {
@@ -10,13 +12,27 @@ export default function TodoEditCP({ todo, queryObj }) {
   });
 
   const router = useRouter();
+
   const query = new URLSearchParams(queryObj);
+
+  const [deleteShow, setDeleteShow] = useState(false);
+
+  const deleteClose = () => {
+    router.replace(`/todo/list`);
+  };
 
   return (
     <div className="max-w-xl mx-auto p-8 mt-10 bg-white rounded-xl shadow-lg space-y-6 border border-gray-200">
       <h2 className="text-2xl font-bold text-gray-800 text-center">
         할 일 수정하기
       </h2>
+      {deleteShow && (
+        <TodoDeleteModalCP
+          tno={todo.tno}
+          onClose={deleteClose}
+          changeShow={setDeleteShow}
+        />
+      )}
 
       {putState.result && (
         <div
@@ -104,6 +120,19 @@ export default function TodoEditCP({ todo, queryObj }) {
             }`}
           >
             {putPending ? "저장 중..." : "저장"}
+          </button>
+        </div>
+        <div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setDeleteShow(true);
+            }}
+            className="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200"
+          >
+            삭제
           </button>
         </div>
       </form>
