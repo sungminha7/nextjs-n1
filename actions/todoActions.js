@@ -14,5 +14,5 @@ export async function postTodo(prevState, formData) {
 
   console.log(serverResult);
 
-  return { resutl: "success" };
+  return { result: "success" };
 }
